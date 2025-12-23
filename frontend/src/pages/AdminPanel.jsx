@@ -57,6 +57,12 @@ const AdminPanel = () => {
     }
   }, [token]);
 
+  // Debug logging
+  useEffect(() => {
+    console.log('🔧 BACKEND_URL:', BACKEND_URL);
+    console.log('🌐 Current location:', window.location.href);
+  }, []);
+
   const verifyToken = React.useCallback(async (tokenToVerify) => {
     setIsLoading(true);
     try {
