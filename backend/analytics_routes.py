@@ -132,12 +132,23 @@ async def track_event(
         # Get geolocation from IP
         geo_info = await get_geolocation(client_ip)
         
-        # Merge metadata with geolocation
+        # Categorize traffic source
+        traffic_info = categorize_traffic_source(event.referrer or '')
+        
+        # Merge metadata with geolocation and traffic source
         metadata = event.metadata or {}
         if geo_info["country"]:
             metadata["country"] = geo_info["country"]
         if geo_info["city"]:
             metadata["city"] = geo_info["city"]
+        
+        # Add traffic source info to metadata if not already present
+        if "traffic_source" not in metadata:
+            metadata["traffic_source"] = traffic_info["source"]
+        if "traffic_category" not in metadata:
+            metadata["traffic_category"] = traffic_info["category"]
+        if "traffic_platform" not in metadata:
+            metadata["traffic_platform"] = traffic_info["platform"]
         
         # Create event document
         event_doc = {
