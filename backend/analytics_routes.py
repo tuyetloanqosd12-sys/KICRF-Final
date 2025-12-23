@@ -375,14 +375,11 @@ async def get_analytics_summary(
             country = event.get("metadata", {}).get("country")
             city = event.get("metadata", {}).get("city")
             
-            if country:
+            # Only add if we have real country data (skip Unknown/None)
+            if country and country not in ["Unknown", "None", ""]:
                 unique_visitors_by_country[country].add(session_id)
-                if city:
+                if city and city not in ["Unknown", "None", ""]:
                     unique_visitors_by_city[city].add(session_id)
-            else:
-                # If no metadata, mark as Unknown (don't guess from user agent)
-                unique_visitors_by_country["Unknown"].add(session_id)
-                unique_visitors_by_city["Unknown"].add(session_id)
         
         # Convert sets to counts
         countries_list = [
