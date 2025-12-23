@@ -7,7 +7,7 @@ import os
 upload_router = APIRouter(prefix="/api/upload", tags=["Upload"])
 
 # Directory for uploaded files
-UPLOAD_DIR = Path("/app/frontend/public/uploads")
+UPLOAD_DIR = Path(os.environ.get('UPLOAD_DIR', '/app/frontend/public/uploads'))
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 ALLOWED_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg'}
