@@ -480,7 +480,10 @@ async def get_analytics_summary(
             "device_breakdown": device_breakdown,
             "conversion_funnel": funnel_data,
             "countries": countries_list,
-            "cities": cities_list
+            "cities": cities_list,
+            # NEW: Traffic source analysis
+            "traffic_by_category": traffic_by_category,
+            "traffic_by_source": traffic_by_source
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error getting analytics: {str(e)}")
