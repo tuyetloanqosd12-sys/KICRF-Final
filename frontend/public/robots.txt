@@ -1,0 +1,28 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Disallow admin/private areas (if any in future)
+# Disallow: /admin/
+# Disallow: /api/registrations
+
+# Sitemap
+Sitemap: https://crypto-admin-dash-2.preview.emergentagent.com/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 10
+
+# Google bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+# Bing bot
+User-agent: Bingbot
+Allow: /
+
+# Yandex bot
+User-agent: Yandex
+Allow: /

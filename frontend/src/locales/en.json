@@ -1,0 +1,288 @@
+{
+  "translation": {
+    "nav": {
+      "about": "About",
+      "topics": "Topics",
+      "speakers": "Speakers",
+      "program": "Program",
+      "partners": "Partners",
+      "register": "Registration",
+      "mainSite": "Main Site"
+    },
+    "hero": {
+      "badge": "February 19, 2026 • Kyiv, Ukraine",
+      "title": "Kyiv International Cyber Resilience Forum",
+      "subtitle": "CRYPTO DAY 2026",
+      "description": "The biggest crypto event of the year in Ukraine! A full day dedicated to crypto security, blockchain analytics, and threat detection. Top experts, exclusive talks, and unique networking opportunities",
+      "ctaPrimary": "Register Now",
+      "ctaSecondary": "Learn More"
+    },
+    "about": {
+      "title": "About Crypto Track",
+      "subtitle": "Leading platform for crypto security professionals",
+      "description": "KICRF Crypto Track is a special day within the Kyiv International Cyber Resilience Forum dedicated to detecting hidden signals, risks, OSINT techniques, investigations and threat analysis in the crypto space. We bring together world-leading intelligence analysts, cybersecurity experts and blockchain forensics specialists.",
+      "items": {
+        "redFlags": {
+          "title": "Red Flag Analytics",
+          "description": "Detection of suspicious patterns and market manipulation"
+        },
+        "osint": {
+          "title": "AI-OSINT",
+          "description": "Advanced open-source intelligence frameworks"
+        },
+        "investigation": {
+          "title": "On-Chain Investigation",
+          "description": "Blockchain forensics and crypto-crime tracking"
+        },
+        "threatIntel": {
+          "title": "Threat Intelligence",
+          "description": "Real-time threat detection and response"
+        },
+        "compliance": {
+          "title": "Compliance & Regulation",
+          "description": "AML/KYC procedures and international standards compliance"
+        },
+        "darkweb": {
+          "title": "Darknet Monitoring",
+          "description": "Tracking illicit operations and data leaks in the dark web"
+        }
+      }
+    },
+    "cryptoMission": {
+      "title": "Ukraine's First State Crypto Forum",
+      "subtitle": "A new era of legal crypto business starts here",
+      "mainText": "For years, cryptocurrencies existed in a 'grey zone' — without clear regulation, recognition, or support. Today, everything is changing. The government is actively studying and supporting crypto market development, creating a legal framework for legitimate business.",
+      "highlight": "KICRF Crypto Track is Ukraine's first-ever crypto forum with official government support",
+      "cards": {
+        "government": {
+          "title": "Government Support",
+          "description": "Official participation of government structures and regulators. Dialogue between business and authorities at the highest level",
+          "badge": "OFFICIAL"
+        },
+        "market": {
+          "title": "Market Leaders",
+          "description": "Top crypto exchanges, blockchain companies and fintech giants. Those who shape the future of the industry",
+          "badge": "TOP PLAYERS"
+        },
+        "media": {
+          "title": "Media & Influencers",
+          "description": "Leading crypto media, analysts and thought leaders. Maximum audience reach",
+          "badge": "WIDE REACH"
+        },
+        "future": {
+          "title": "Future of Crypto in Ukraine",
+          "description": "Legislative initiatives, new opportunities and crypto market development strategies",
+          "badge": "STRATEGY"
+        }
+      },
+      "stats": {
+        "speakers": "50+",
+        "speakersLabel": "experts",
+        "attendees": "1000+",
+        "attendeesLabel": "attendees",
+        "partners": "30+",
+        "partnersLabel": "partners",
+        "countries": "15+",
+        "countriesLabel": "countries"
+      },
+      "cta": "Become Part of History",
+      "ctaSecondary": "Learn More"
+    },
+    "whyAttend": {
+      "title": "Why Attend",
+      "subtitle": "Unique opportunities for professional growth",
+      "comingSoon": "Information will be announced soon",
+      "items": [
+        "Access to unpublished market research and exclusive analyses",
+        "OSINT methodologies from leading intelligence agencies",
+        "Closed investigations and case studies",
+        "Government officials and cybersecurity experts",
+        "Crypto risk labs with practical workshops",
+        "Networking with analysts, CEOs and security teams",
+        "Early detection of new threats and vulnerabilities",
+        "Direct access to blockchain forensics tools"
+      ]
+    },
+    "topicsList": [
+      {
+        "title": "Threat Intelligence",
+        "description": "Advanced methodologies for real-time crypto threat detection and neutralization",
+        "flag": "RED FLAG"
+      },
+      {
+        "title": "Crypto Fraud Patterns",
+        "description": "Detection and analysis of new fraud tactics in the cryptocurrency ecosystem",
+        "flag": "RED FLAG"
+      },
+      {
+        "title": "Blockchain Forensics",
+        "description": "Tracking crypto-criminal networks using advanced on-chain analysis",
+        "flag": "RED FLAG"
+      },
+      {
+        "title": "AI-OSINT",
+        "description": "Machine learning algorithms for open-source intelligence and threat profiling",
+        "flag": "RED FLAG"
+      },
+      {
+        "title": "DeFi Security",
+        "description": "Protocol vulnerabilities, smart contract risks and attack vectors",
+        "flag": "RED FLAG"
+      },
+      {
+        "title": "Money Laundering Schemes",
+        "description": "Identifying sophisticated money laundering schemes in crypto transactions",
+        "flag": "RED FLAG"
+      },
+      {
+        "title": "Token & Project Audits",
+        "description": "Comprehensive risk assessments and red flag monitoring for new projects",
+        "flag": "RED FLAG"
+      },
+      {
+        "title": "Insider Signals",
+        "description": "Detection and analysis of insider trading patterns and information leaks",
+        "flag": "RED FLAG"
+      },
+      {
+        "title": "Red Flag Detection Models",
+        "description": "Building automated early warning systems for crypto risks and fraud",
+        "flag": "RED FLAG"
+      }
+    ],
+    "topics": {
+      "title": "Key Topics",
+      "subtitle": "Current challenges and innovations in crypto security",
+      "comingSoon": "Topics will be announced soon"
+    },
+    "speakers": {
+      "title": "Speakers",
+      "subtitle": "Industry-leading experts",
+      "comingSoon": "Speakers will be announced soon",
+      "twitter": "Twitter",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn",
+      "website": "Website",
+      "clickForBio": "🔄 Click to see biography",
+      "clickToReturn": "🔄 Click to return"
+    },
+    "schedule": {
+      "title": "Program",
+      "subtitle": "Event schedule for February 19, 2026",
+      "comingSoon": "Program will be announced soon",
+      "speaker": "Speaker",
+      "panelParticipants": "Panel Participants:",
+      "types": {
+        "speech": "SPEECH",
+        "session": "SESSION",
+        "keynote": "KEYNOTE",
+        "panel": "PANEL",
+        "workshop": "WORKSHOP",
+        "break": "BREAK",
+        "networking": "NETWORKING"
+      }
+    },
+    "venue": {
+      "title": "Event Location",
+      "subtitle": "🔒 Closed location for security reasons",
+      "subtitleRevealed": "📍 Event venue is now open to visitors",
+      "secretLocation": "Confidential Location",
+      "secretInfo": "For security reasons, the exact location will be disclosed only to selected participants 3 days before the event",
+      "city": "City:",
+      "cityName": "Kyiv, Ukraine",
+      "date": "Date:",
+      "dateName": "February 19, 2026",
+      "warningTitle": "Important:",
+      "warningText": "The exact address will be sent to participants who passed the selection 3 days before the event",
+      "accessTitle": "About Event Access",
+      "accessList": {
+        "free": "<strong style='color: #fff'>Free entry</strong>, but by invitation only",
+        "open": "Registration is <strong style='color: #fff'>open to everyone</strong>",
+        "selected": "Access will be granted to <strong style='color: #00ffff'>selected participants only</strong>",
+        "invitation": "Invitation will be sent after verification"
+      },
+      "secretBadge": "🔒 CONFIDENTIAL LOCATION",
+      "websiteLink": "Visit website",
+      "revealedTitle": "Location Revealed!",
+      "revealedText": "We are pleased to announce the exact location of the event",
+      "howToGetTitle": "How to Get There",
+      "howToGet": {
+        "metro": "Palats Ukraina Metro Station - 10 minutes walk",
+        "parking": "Free parking for visitors",
+        "public": "Public transport stop nearby"
+      }
+    },
+    "registration": {
+      "title": "Join the Intelligence Network",
+      "subtitle": "Choose your participation type and register for the forum",
+      "speaker": {
+        "title": "Speaker",
+        "description": "Share your expertise",
+        "button": "Submit Application"
+      },
+      "participant": {
+        "title": "Participant",
+        "description": "Gain access to knowledge",
+        "button": "Register"
+      }
+    },
+    "partners": {
+      "title": "KICRF Partners",
+      "subtitle": "Organizations supporting the event",
+      "comingSoon": "Partners will be announced soon"
+    },
+    "mediaPartners": {
+      "title": "Media Partners",
+      "subtitle": "Media support for the event",
+      "comingSoon": "Media partners will be announced soon"
+    },
+    "contact": {
+      "title": "Contact Us",
+      "subtitle": "Have questions? We're here to help",
+      "form": {
+        "name": "Your Name",
+        "email": "Email",
+        "company": "Company",
+        "message": "Message",
+        "submit": "Send"
+      },
+      "info": {
+        "email": "Email",
+        "date": "Date",
+        "location": "Location"
+      }
+    },
+    "footer": {
+      "about": {
+        "title": "About KICRF",
+        "description": "Crypto security and threat analytics",
+        "partOf": "Part of"
+      },
+      "quickLinks": {
+        "title": "Quick Links",
+        "about": "About",
+        "speakers": "Speakers",
+        "schedule": "Program",
+        "partners": "Partners",
+        "mainSite": "KICRF Main Site"
+      },
+      "contact": {
+        "title": "Contact",
+        "email": "Email",
+        "mainSite": "Main Site"
+      },
+      "social": {
+        "title": "Social Media",
+        "followUs": "Follow us"
+      },
+      "copyright": "© 2026 KICRF Crypto Track. All rights reserved. Part of Kyiv International Cyber Resilience Forum."
+    },
+    "common": {
+      "loading": "Loading...",
+      "error": "Error",
+      "success": "Success",
+      "loadingData": "Loading data...",
+      "scrollToTop": "Scroll to top"
+    }
+  }
+}

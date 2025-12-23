@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Token Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #000;
+            color: #fff;
+        }
+        .test-box {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        button {
+            background: #00ffff;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #00dddd;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            background: #222;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success { background: #1a4d1a; border: 1px solid #2d7a2d; }
+        .error { background: #4d1a1a; border: 1px solid #7a2d2d; }
+        pre {
+            background: #111;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔐 Admin Token Test Page</h1>
+    
+    <div class="test-box">
+        <h2>Current Environment</h2>
+        <div id="env-info"></div>
+    </div>
+    
+    <div class="test-box">
+        <h2>Test API Connection</h2>
+        <label>Admin Token:</label>
+        <input type="text" id="token-input" value="kicrf_admin_2026_secure_token" />
+        <button onclick="testAPI()">Test API with Token</button>
+        <button onclick="testAPIWithoutToken()">Test API without Token</button>
+        <div id="api-result"></div>
+    </div>
+    
+    <div class="test-box">
+        <h2>Test Public Endpoints</h2>
+        <button onclick="testPublicEndpoints()">Test Public API</button>
+        <div id="public-result"></div>
+    </div>
+
+    <script>
+        // Display environment info
+        const envInfo = document.getElementById('env-info');
+        envInfo.innerHTML = `
+            <pre>
+Window Location: ${window.location.href}
+Protocol: ${window.location.protocol}
+Hostname: ${window.location.hostname}
+Port: ${window.location.port}
+Origin: ${window.location.origin}
+            </pre>
+        `;
+
+        async function testAPI() {
+            const token = document.getElementById('token-input').value;
+            const resultDiv = document.getElementById('api-result');
+            resultDiv.innerHTML = '<p>Testing...</p>';
+            
+            try {
+                console.log('=== Testing API ===');
+                console.log('Token:', token);
+                console.log('Request URL:', '/api/admin/speakers');
+                
+                const response = await fetch('/api/admin/speakers', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <div class="result success">
+                            <h3>✅ Success!</h3>
+                            <p>Status: ${response.status}</p>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="result error">
+                            <h3>❌ Error</h3>
+                            <p>Status: ${response.status}</p>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>❌ Network Error</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        async function testAPIWithoutToken() {
+            const resultDiv = document.getElementById('api-result');
+            resultDiv.innerHTML = '<p>Testing without token...</p>';
+            
+            try {
+                const response = await fetch('/api/admin/speakers');
+                const data = await response.text();
+                
+                resultDiv.innerHTML = `
+                    <div class="result ${response.ok ? 'success' : 'error'}">
+                        <h3>${response.ok ? '✅' : '❌'} Status: ${response.status}</h3>
+                        <pre>${data}</pre>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>❌ Network Error</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        async function testPublicEndpoints() {
+            const resultDiv = document.getElementById('public-result');
+            resultDiv.innerHTML = '<p>Testing public endpoints...</p>';
+            
+            const endpoints = [
+                '/api/health',
+                '/api/speakers',
+                '/api/partners',
+                '/api/schedule',
+                '/api/settings'
+            ];
+            
+            let results = [];
+            
+            for (const endpoint of endpoints) {
+                try {
+                    const response = await fetch(endpoint);
+                    const data = await response.json();
+                    results.push({
+                        endpoint,
+                        status: response.status,
+                        ok: response.ok,
+                        data: data
+                    });
+                } catch (error) {
+                    results.push({
+                        endpoint,
+                        status: 'ERROR',
+                        ok: false,
+                        error: error.message
+                    });
+                }
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="result success">
+                    <h3>Public Endpoints Test Results:</h3>
+                    <pre>${JSON.stringify(results, null, 2)}</pre>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

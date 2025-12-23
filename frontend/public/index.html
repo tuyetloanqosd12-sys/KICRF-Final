@@ -1,35 +1,206 @@
 <!doctype html>
-<html lang="en">
+<html lang="uk">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#000000" />
-        <meta name="description" content="A product of emergent.sh" />
-        <!--
-        manifest.json provides metadata used when your web app is installed on a
-        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-        -->
-        <!--
-        Notice the use of %PUBLIC_URL% in the tags above.
-        It will be replaced with the URL of the `public` folder during the build.
-        Only files inside the `public` folder can be referenced from the HTML.
-
-        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-        work correctly both with client-side routing and a non-root public URL.
-        Learn how to configure a non-root public URL by running `npm run build`.
-        -->
-        <title>Emergent | Fullstack App</title>
+        
+        <!-- Primary Meta Tags -->
+        <title>KICRF Crypto Track 2026 | Київський Міжнародний Форум з Кіберстійкості</title>
+        <meta name="title" content="KICRF Crypto Track 2026 | Київський Міжнародний Форум з Кіберстійкості" />
+        <meta name="description" content="Спеціальний день криптобезпеки в рамках Київського Міжнародного Форуму з Кіберстійкості. Виявлення загроз, OSINT-техніки та блокчейн-форензика. 19 лютого 2026, Київ, Україна." />
+        <meta name="keywords" content="KICRF, криптобезпека, кібербезпека, blockchain, криптовалюти, Київ, форум, 2026, OSINT, загрози, аналітика" />
+        <meta name="author" content="KICRF Organizing Committee" />
+        <meta name="robots" content="index, follow" />
+        <meta name="language" content="Ukrainian" />
+        <meta name="revisit-after" content="7 days" />
+        
+        <!-- Canonical URL -->
+        <link rel="canonical" href="https://crypto-admin-dash-2.preview.emergentagent.com" />
+        
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://crypto-admin-dash-2.preview.emergentagent.com" />
+        <meta property="og:title" content="KICRF Crypto Track 2026 | Київський Міжнародний Форум з Кіберстійкості" />
+        <meta property="og:description" content="Спеціальний день криптобезпеки в рамках KICRF. 19 лютого 2026, Київ, Україна. Реєстрація відкрита!" />
+        <meta property="og:image" content="https://crypto-admin-dash-2.preview.emergentagent.com/og-image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="KICRF Crypto Track 2026 - Криптобезпека та аналітика загроз" />
+        <meta property="og:site_name" content="KICRF Crypto Track" />
+        <meta property="og:locale" content="uk_UA" />
+        <meta property="og:locale:alternate" content="en_US" />
+        
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content="https://crypto-admin-dash-2.preview.emergentagent.com" />
+        <meta name="twitter:title" content="KICRF Crypto Track 2026" />
+        <meta name="twitter:description" content="Криптобезпека та аналітика загроз. 19 лютого 2026, Київ. Реєстрація відкрита!" />
+        <meta name="twitter:image" content="https://crypto-admin-dash-2.preview.emergentagent.com/og-image.jpg" />
+        <meta name="twitter:creator" content="@KICRF" />
+        
+        <!-- Additional SEO Meta Tags -->
+        <meta name="geo.region" content="UA-30" />
+        <meta name="geo.placename" content="Kyiv" />
+        <meta name="geo.position" content="50.4501;30.5234" />
+        <meta name="ICBM" content="50.4501, 30.5234" />
+        
+        <!-- Event specific -->
+        <meta name="event-date" content="2026-02-19" />
+        <meta name="event-location" content="Kyiv, Ukraine" />
+        
+        <!-- Mobile Meta Tags -->
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="KICRF 2026" />
+        
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+        
+        <!-- Favicon -->
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        
+        <!-- Manifest for PWA -->
+        <link rel="manifest" href="/manifest.json" />
+        
+        <!-- Structured Data (JSON-LD) for Google -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Event",
+          "name": "KICRF Crypto Track 2026",
+          "description": "Спеціальний день криптобезпеки в рамках Київського Міжнародного Форуму з Кіберстійкості. Виявлення загроз, OSINT-техніки та блокчейн-форензика.",
+          "startDate": "2026-02-19T09:00:00+02:00",
+          "endDate": "2026-02-19T20:00:00+02:00",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {
+            "@type": "Place",
+            "name": "Преміум конгрес-центр",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "вул. Велика Васильківська, 1",
+              "addressLocality": "Київ",
+              "addressCountry": "UA"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": "50.4501",
+              "longitude": "30.5234"
+            }
+          },
+          "image": [
+            "https://crypto-admin-dash-2.preview.emergentagent.com/og-image.jpg"
+          ],
+          "organizer": {
+            "@type": "Organization",
+            "name": "KICRF",
+            "url": "https://cyberforumkyiv.org/",
+            "email": "info@cyberforumkyiv.com"
+          },
+          "performer": {
+            "@type": "Organization",
+            "name": "KICRF Organizing Committee"
+          },
+          "offers": {
+            "@type": "Offer",
+            "url": "https://crypto-admin-dash-2.preview.emergentagent.com",
+            "price": "0",
+            "priceCurrency": "UAH",
+            "availability": "https://schema.org/InStock",
+            "validFrom": "2025-12-20"
+          }
+        }
+        </script>
+        
+        <!-- Organization Schema -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "KICRF - Київський Міжнародний Форум з Кіберстійкості",
+          "url": "https://cyberforumkyiv.org/",
+          "logo": "https://crypto-admin-dash-2.preview.emergentagent.com/logo.png",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+380",
+            "contactType": "customer service",
+            "email": "info@cyberforumkyiv.com",
+            "availableLanguage": ["Ukrainian", "English"]
+          },
+          "sameAs": [
+            "https://cyberforumkyiv.org/"
+          ]
+        }
+        </script>
+        
+        <!-- WebSite Schema -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "KICRF Crypto Track 2026",
+          "url": "https://crypto-admin-dash-2.preview.emergentagent.com",
+          "description": "Офіційний сайт криптовалютного дня KICRF 2026",
+          "inLanguage": "uk-UA"
+        }
+        </script>
+        
+        <!-- Google Analytics 4 -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-XXXXXXXXXX', {
+            'page_title': 'KICRF Crypto Track 2026',
+            'send_page_view': true
+          });
+        </script>
+        
+        <!-- Microsoft Clarity (Optional Analytics) -->
+        <script type="text/javascript">
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "YOUR_CLARITY_ID");
+        </script>
+        
         <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
+        <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+        <!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+        <!--
+        These two scripts have been added for the testing, please do not edit or remove them
+        -->
+        <script src="https://unpkg.com/rrweb@latest/dist/rrweb.min.js"></script>
+        <script src="https://d2adkz2s9zrlge.cloudfront.net/rrweb-recorder-20250919-1.js"></script>
         <!--
         These two scripts have been added for the Visual Edits, please do not edit or remove them
         -->
         <script>
-            // Only load visual edit scripts when inside an iframe
-            if (window.self !== window.top) {
+            // Only load visual edit scripts when inside an iframe and visual edits are enabled
+            if (window.self !== window.top && '%REACT_APP_ENABLE_VISUAL_EDITS%' === 'true') {
                 // Load debug monitor script
-                var debugMonitorScript = document.createElement('script');
-                debugMonitorScript.src = 'https://assets.emergent.sh/scripts/debug-monitor.js';
-                document.head.appendChild(debugMonitorScript);
+                var debugScript = document.createElement('script');
+                debugScript.src = 'https://assets.emergent.sh/scripts/debug-monitor.js';
+                document.head.appendChild(debugScript);
 
                 // Configure Tailwind
                 window.tailwind = window.tailwind || {};

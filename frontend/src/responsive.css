@@ -1,0 +1,749 @@
+/* ========================================
+   ПОВНИЙ MOBILE RESPONSIVE
+   для iPhone 5 - iPhone 17, Android, iPad
+   Chrome, Safari, Firefox
+   ======================================== */
+
+/* BASE MOBILE-FIRST APPROACH */
+* {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Prevent horizontal overflow on all screens */
+body {
+  overflow-x: hidden !important;
+}
+
+.hero-section,
+.section-dark {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+
+/* Animation container - prevent overflow */
+.animation-container {
+  max-width: 100% !important;
+}
+
+.animation-container canvas {
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+/* Text wrapping for all elements */
+h1, h2, h3, h4, h5, h6, p, span, div, li {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.why-attend-card,
+.topic-card,
+.speaker-card,
+.partner-card,
+.schedule-card,
+.registration-card {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  overflow: hidden !important;
+}
+
+.why-attend-card h3,
+.topic-card h3,
+.speaker-name,
+.speaker-title,
+.speaker-company {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+}
+
+.why-attend-card p,
+.topic-card p,
+.speaker-bio {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+  hyphens: auto;
+}
+
+/* ========================================
+   MOBILE MENU (Burger Menu)
+   ======================================== */
+
+.mobile-menu-button {
+  display: none;
+  background: none;
+  border: none;
+  color: #00ffff;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 60;
+}
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.98);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  z-index: 40;
+  border-top: 1px solid rgba(0, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-nav.open {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mobile-nav-link {
+  color: #808080;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.mobile-nav-link:active {
+  background: rgba(0, 255, 255, 0.1);
+  color: #00ffff;
+}
+
+.mobile-nav-link.active {
+  color: #00ffff;
+  background: rgba(0, 255, 255, 0.05);
+}
+
+/* ========================================
+   BREAKPOINTS
+   ======================================== */
+
+/* Extra Small Devices (iPhone 5/SE, small Android) */
+@media (max-width: 374px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .dark-header {
+    padding: 12px 16px;
+    height: 64px;
+  }
+
+  .logo-text {
+    font-size: 18px !important;
+  }
+
+  .hero-section {
+    padding-top: 64px;
+    min-height: auto;
+  }
+
+  .hero-content {
+    padding: 32px 16px !important;
+    gap: 24px !important;
+  }
+
+  .hero-title {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+
+  .hero-subtitle {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+  }
+
+  .hero-description {
+    font-size: 14px !important;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 12px 20px !important;
+    font-size: 14px !important;
+  }
+
+  .section-title {
+    font-size: 28px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .section-subtitle {
+    font-size: 14px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .animation-container {
+    min-height: 250px !important;
+    overflow: hidden !important;
+    max-width: 100vw !important;
+  }
+
+  .animation-container canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .speaker-card,
+  .partner-card,
+  .schedule-card {
+    padding: 16px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .speaker-name {
+    font-size: 18px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+  }
+
+  .speaker-title {
+    font-size: 13px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+  }
+
+  .venue-info h3 {
+    font-size: 20px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .venue-detail {
+    font-size: 14px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+}
+
+/* Small Devices (iPhone 6/7/8, standard phones) */
+@media (max-width: 575px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .dark-header {
+    padding: 14px 20px;
+    height: 70px;
+  }
+
+  .logo-text {
+    font-size: 20px !important;
+  }
+
+  .dark-nav {
+    display: none !important;
+  }
+
+  .mobile-menu-button {
+    display: block !important;
+  }
+
+  .hero-section {
+    padding-top: 70px;
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+
+  .hero-content {
+    padding: 40px 20px !important;
+    gap: 32px !important;
+    flex-direction: column !important;
+    overflow-x: hidden !important;
+  }
+
+  .hero-left,
+  .hero-right {
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .hero-title {
+    font-size: 36px !important;
+    text-align: center;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .hero-subtitle {
+    font-size: 18px !important;
+    text-align: center;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .hero-description {
+    font-size: 15px !important;
+    text-align: center;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .hero-cta {
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .animation-container {
+    min-height: 280px !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    max-width: 100vw !important;
+  }
+
+  .animation-container canvas {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  .section-title {
+    font-size: 32px !important;
+    text-align: center;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .section-subtitle {
+    font-size: 15px !important;
+    text-align: center;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Fix for text overflow in cards */
+  .why-attend-card,
+  .topic-card,
+  .speaker-card,
+  .partner-card,
+  .schedule-card {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto !important;
+    overflow: hidden !important;
+  }
+
+  .why-attend-card h3,
+  .topic-card h3,
+  .speaker-name,
+  .speaker-title {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+  }
+
+  .why-attend-card p,
+  .topic-card p,
+  .speaker-bio,
+  .venue-description {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+  }
+
+  .speakers-grid,
+  .partners-grid,
+  .media-partners-grid,
+  .schedule-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+    gap: 20px !important;
+  }
+
+  .speaker-card,
+  .partner-card,
+  .media-partner-card {
+    margin: 0 auto;
+    max-width: 100%;
+  }
+
+  /* Speaker card flip on mobile */
+  .speaker-card-container {
+    height: auto;
+    min-height: 500px;
+  }
+
+  .speaker-bio-content {
+    min-height: 500px;
+    padding: 20px;
+  }
+
+  .speaker-bio-text {
+    font-size: 13px;
+    max-height: 280px;
+  }
+
+  .venue-content {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .venue-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .registration-buttons {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .registration-card {
+    padding: 24px !important;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+    gap: 32px !important;
+  }
+
+  .footer-column {
+    align-items: center !important;
+  }
+}
+
+/* Medium Devices (iPhone Plus, large phones, small tablets) */
+@media (min-width: 576px) and (max-width: 767px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .dark-nav {
+    display: none !important;
+  }
+
+  .mobile-menu-button {
+    display: block !important;
+  }
+
+  .hero-content {
+    flex-direction: column !important;
+    padding: 48px 24px !important;
+  }
+
+  .hero-title {
+    font-size: 42px !important;
+  }
+
+  .speakers-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .partners-grid,
+  .media-partners-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* Tablets (iPad, iPad Mini, Android tablets) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .container {
+    max-width: 720px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .dark-header {
+    padding: 16px 32px;
+  }
+
+  .dark-nav {
+    gap: 20px !important;
+  }
+
+  .dark-nav-link {
+    font-size: 15px !important;
+  }
+
+  .hero-content {
+    flex-direction: column !important;
+    padding: 56px 32px !important;
+    gap: 40px !important;
+  }
+
+  .hero-left,
+  .hero-right {
+    max-width: 100% !important;
+  }
+
+  .hero-title {
+    font-size: 48px !important;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    font-size: 20px !important;
+    text-align: center;
+  }
+
+  .hero-cta {
+    justify-content: center !important;
+  }
+
+  .animation-container {
+    min-height: 400px !important;
+    width: 100% !important;
+  }
+
+  .speakers-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  .partners-grid,
+  .media-partners-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .schedule-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .venue-content {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .registration-buttons {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* Large Tablets (iPad Pro, large Android tablets) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .container {
+    max-width: 960px;
+  }
+
+  .dark-nav {
+    gap: 24px !important;
+  }
+
+  .hero-content {
+    gap: 48px !important;
+  }
+
+  .hero-title {
+    font-size: 56px !important;
+  }
+
+  .speakers-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .partners-grid,
+  .media-partners-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  .venue-content {
+    gap: 40px !important;
+  }
+}
+
+/* ========================================
+   LANDSCAPE MODE FIXES
+   ======================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-section {
+    min-height: auto !important;
+    padding: 80px 20px 40px !important;
+  }
+
+  .hero-content {
+    gap: 24px !important;
+    padding: 24px 20px !important;
+  }
+
+  .hero-title {
+    font-size: 32px !important;
+  }
+
+  .animation-container {
+    display: none !important;
+  }
+
+  .mobile-nav {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+  }
+}
+
+/* ========================================
+   TOUCH OPTIMIZATION
+   ======================================== */
+
+@media (hover: none) and (pointer: coarse) {
+  /* Touch devices */
+  .btn-primary,
+  .btn-secondary,
+  .speaker-card,
+  .partner-card,
+  .media-partner-card,
+  .schedule-card,
+  .dark-nav-link,
+  .mobile-nav-link {
+    -webkit-tap-highlight-color: rgba(0, 255, 255, 0.1);
+  }
+
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  .speaker-card:active,
+  .partner-card:active,
+  .media-partner-card:active {
+    transform: scale(0.99);
+  }
+
+  /* Larger touch targets */
+  .dark-nav-link,
+  .mobile-nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 48px;
+  }
+}
+
+/* ========================================
+   SAFE AREA (iPhone X and newer with notch)
+   ======================================== */
+
+@supports (padding: max(0px)) {
+  .dark-header {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+
+  .container {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+
+  .mobile-nav {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+}
+
+/* ========================================
+   SPECIFIC DEVICE FIXES
+   ======================================== */
+
+/* iPhone 14 Pro Max, 15 Pro Max */
+@media only screen 
+  and (device-width: 430px) 
+  and (device-height: 932px) 
+  and (-webkit-device-pixel-ratio: 3) {
+  .hero-section {
+    padding-top: max(70px, env(safe-area-inset-top));
+  }
+}
+
+/* iPhone 14 Pro */
+@media only screen 
+  and (device-width: 393px) 
+  and (device-height: 852px) 
+  and (-webkit-device-pixel-ratio: 3) {
+  .hero-section {
+    padding-top: max(70px, env(safe-area-inset-top));
+  }
+  
+  .animation-container {
+    overflow: hidden !important;
+    max-width: 100vw !important;
+  }
+  
+  .animation-container canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* iPhone SE (3rd generation) */
+@media only screen 
+  and (device-width: 375px) 
+  and (device-height: 667px) 
+  and (-webkit-device-pixel-ratio: 2) {
+  .hero-title {
+    font-size: 34px !important;
+  }
+}
+
+/* ========================================
+   PERFORMANCE OPTIMIZATIONS
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+  .dark-header,
+  .mobile-menu-button,
+  .mobile-nav,
+  .animation-container {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
