@@ -401,9 +401,6 @@ async def get_analytics_summary(
         ]
         
         # 7. Traffic Sources by Category (Search, Social, Direct, Referral)
-        traffic_categories = defaultdict(int)
-        traffic_sources_detailed = defaultdict(int)
-        
         # Track unique sessions per traffic source
         unique_sessions_by_category = defaultdict(set)
         unique_sessions_by_source = defaultdict(set)
