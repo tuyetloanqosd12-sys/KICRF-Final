@@ -268,6 +268,8 @@ async def get_analytics_summary(
         # Count sessions with multiple visits
         returning_visitors = 0
         new_visitors = 0
+        bounced_sessions = 0  # Sessions with only 1 page view
+        
         for session_id, timestamps in visitor_sessions.items():
             # Check if there are events from different days
             dates = set(ts.date() for ts in timestamps if ts)
@@ -275,6 +277,10 @@ async def get_analytics_summary(
                 returning_visitors += 1
             else:
                 new_visitors += 1
+            
+            # Count bounce: session with only 1 event
+            if len(timestamps) == 1:
+                bounced_sessions += 1
         
         # 2. User Journey (most common paths)
         user_journeys = defaultdict(lambda: defaultdict(int))
