@@ -1,16 +1,44 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { BarChart, TrendingUp, Users, MousePointer, Clock, ExternalLink } from 'lucide-react';
+
+// MetricCard component moved outside
+const MetricCard = ({ icon: Icon, title, value, subtitle, color = '#00ffff' }) => (
+  <div style={{
+    background: 'rgba(0, 0, 0, 0.4)',
+    border: `2px solid ${color}33`,
+    borderRadius: '8px',
+    padding: '20px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '12px',
+    transition: 'all 0.3s ease',
+    cursor: 'pointer'
+  }}
+  onMouseEnter={(e) => {
+    e.currentTarget.style.borderColor = color;
+    e.currentTarget.style.transform = 'translateY(-4px)';
+    e.currentTarget.style.boxShadow = `0 8px 24px ${color}33`;
+  }}
+  onMouseLeave={(e) => {
+    e.currentTarget.style.borderColor = `${color}33`;
+    e.currentTarget.style.transform = 'translateY(0)';
+    e.currentTarget.style.boxShadow = 'none';
+  }}>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <span style={{ color: '#999', fontSize: '14px', fontWeight: '600' }}>{title}</span>
+      <Icon size={24} color={color} />
+    </div>
+    <div style={{ color: '#fff', fontSize: '32px', fontWeight: '700' }}>{value}</div>
+    {subtitle && <div style={{ color: '#666', fontSize: '12px' }}>{subtitle}</div>}
+  </div>
+);
 
 const AnalyticsDashboard = ({ backendUrl, token }) => {
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
   const [period, setPeriod] = useState(30); // days
 
-  useEffect(() => {
-    loadAnalytics();
-  }, [period]);
-
-  const loadAnalytics = async () => {
+  const loadAnalytics = useCallback(async () => {
     try {
       setLoading(true);
       const response = await fetch(`${backendUrl}/api/analytics/summary?days=${period}`, {
@@ -28,7 +56,11 @@ const AnalyticsDashboard = ({ backendUrl, token }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [backendUrl, token, period]);
+
+  useEffect(() => {
+    loadAnalytics();
+  }, [loadAnalytics]);
 
   if (loading) {
     return <div style={{ color: '#00ffff', padding: '20px' }}>Завантаження статистики...</div>;
