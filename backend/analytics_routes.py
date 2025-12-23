@@ -414,14 +414,16 @@ async def get_analytics_summary(
                 continue
             
             metadata = event.get("metadata", {})
-            category = metadata.get("traffic_category", "unknown")
-            source = metadata.get("traffic_source", "Unknown")
+            category = metadata.get("traffic_category", "")
+            source = metadata.get("traffic_source", "")
             
-            # Count unique sessions per category
-            unique_sessions_by_category[category].add(session_id)
-            unique_sessions_by_source[source].add(session_id)
+            # Only count if we have real data (skip unknown/empty)
+            if category and category not in ["unknown", "Unknown", ""]:
+                unique_sessions_by_category[category].add(session_id)
+            if source and source not in ["Unknown", "unknown", ""]:
+                unique_sessions_by_source[source].add(session_id)
         
-        # Convert to lists with counts
+        # Convert to lists with counts (filter out unknown)
         traffic_by_category = [
             {
                 "category": category.title(),
