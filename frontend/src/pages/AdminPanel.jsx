@@ -11,11 +11,6 @@ import AnalyticsDashboard from '../components/AnalyticsDashboard';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
 
 const AdminPanel = () => {
-  // Debug: Log backend URL on component mount
-  useEffect(() => {
-    console.log('🔧 BACKEND_URL:', BACKEND_URL);
-    console.log('🌐 Current location:', window.location.href);
-  }, []);
   const [token, setToken] = useState('');
   const [tokenInput, setTokenInput] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
