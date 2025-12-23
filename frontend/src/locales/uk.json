@@ -173,8 +173,12 @@
       "speaker": "Спікер",
       "panelParticipants": "Учасники панелі:",
       "types": {
+        "registration": "РЕЄСТРАЦІЯ",
+        "opening": "ВСТУП",
         "speech": "ВИСТУП",
+        "presentation": "ПРЕЗЕНТАЦІЯ",
         "session": "СЕСІЯ",
+        "qa": "СЕСІЯ ПИТАНЬ ТА ВІДПОВІДЕЙ",
         "keynote": "ДОПОВІДЬ",
         "panel": "ПАНЕЛЬ",
         "workshop": "ВОРКШОП",
