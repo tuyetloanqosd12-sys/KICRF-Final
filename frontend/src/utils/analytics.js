@@ -3,6 +3,74 @@ import { v4 as uuidv4 } from 'uuid';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
 
+// Categorize traffic source from referrer
+const categorizeTrafficSource = (referrer) => {
+  if (!referrer || referrer === '') {
+    return { source: 'Direct', category: 'direct', platform: null };
+  }
+
+  const url = referrer.toLowerCase();
+
+  // Search Engines
+  const searchEngines = {
+    'google': { name: 'Google', category: 'search' },
+    'bing': { name: 'Bing', category: 'search' },
+    'yahoo': { name: 'Yahoo', category: 'search' },
+    'duckduckgo': { name: 'DuckDuckGo', category: 'search' },
+    'yandex': { name: 'Yandex', category: 'search' },
+    'baidu': { name: 'Baidu', category: 'search' },
+    'ask.com': { name: 'Ask', category: 'search' },
+    'aol': { name: 'AOL', category: 'search' },
+    'ecosia': { name: 'Ecosia', category: 'search' }
+  };
+
+  // Social Media Platforms
+  const socialMedia = {
+    'facebook.com': { name: 'Facebook', category: 'social' },
+    'fb.com': { name: 'Facebook', category: 'social' },
+    'twitter.com': { name: 'Twitter/X', category: 'social' },
+    'x.com': { name: 'Twitter/X', category: 'social' },
+    't.co': { name: 'Twitter/X', category: 'social' },
+    'instagram.com': { name: 'Instagram', category: 'social' },
+    'linkedin.com': { name: 'LinkedIn', category: 'social' },
+    'lnkd.in': { name: 'LinkedIn', category: 'social' },
+    'tiktok.com': { name: 'TikTok', category: 'social' },
+    'youtube.com': { name: 'YouTube', category: 'social' },
+    'youtu.be': { name: 'YouTube', category: 'social' },
+    'reddit.com': { name: 'Reddit', category: 'social' },
+    'pinterest.com': { name: 'Pinterest', category: 'social' },
+    'snapchat.com': { name: 'Snapchat', category: 'social' },
+    'telegram': { name: 'Telegram', category: 'social' },
+    't.me': { name: 'Telegram', category: 'social' },
+    'whatsapp': { name: 'WhatsApp', category: 'social' },
+    'discord': { name: 'Discord', category: 'social' },
+    'vk.com': { name: 'VK', category: 'social' },
+    'wechat': { name: 'WeChat', category: 'social' }
+  };
+
+  // Check search engines
+  for (const [key, value] of Object.entries(searchEngines)) {
+    if (url.includes(key)) {
+      return { source: value.name, category: value.category, platform: key };
+    }
+  }
+
+  // Check social media
+  for (const [key, value] of Object.entries(socialMedia)) {
+    if (url.includes(key)) {
+      return { source: value.name, category: value.category, platform: key };
+    }
+  }
+
+  // Other external sites
+  try {
+    const hostname = new URL(referrer).hostname;
+    return { source: hostname, category: 'referral', platform: hostname };
+  } catch {
+    return { source: 'Unknown', category: 'unknown', platform: null };
+  }
+};
+
 // Get or create session ID
 const getSessionId = () => {
   let sessionId = sessionStorage.getItem('analytics_session_id');
