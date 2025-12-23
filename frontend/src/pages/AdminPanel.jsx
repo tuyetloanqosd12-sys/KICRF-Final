@@ -65,9 +65,14 @@ const AdminPanel = () => {
   const verifyToken = React.useCallback(async (tokenToVerify) => {
     setIsLoading(true);
     try {
+      console.log('🔐 Verifying token:', tokenToVerify?.substring(0, 20) + '...');
+      console.log('📡 Request URL:', `${BACKEND_URL}/api/admin/speakers`);
+      
       const response = await fetch(`${BACKEND_URL}/api/admin/speakers`, {
         headers: { 'Authorization': `Bearer ${tokenToVerify}` }
       });
+      
+      console.log('📥 Response status:', response.status);
       
       if (response.ok) {
         setToken(tokenToVerify);
@@ -78,12 +83,13 @@ const AdminPanel = () => {
         toast.success('Авторизація успішна!');
         loadData(tokenToVerify);
       } else {
+        console.error('❌ Auth failed:', response.status, response.statusText);
         localStorage.removeItem('admin_token');
         setIsAuthenticated(false);
         toast.error('Невірний токен');
       }
     } catch (error) {
-      console.error('Auth error:', error);
+      console.error('❌ Auth error:', error);
       localStorage.removeItem('admin_token');
       setIsAuthenticated(false);
       toast.error('Помилка підключення до сервера');
