@@ -455,11 +455,13 @@ async def get_analytics_summary(
             },
             "total_page_views": len(page_views),
             "unique_sessions": len(sessions),
+            "unique_visitors": len(sessions),  # Added: same as unique_sessions
             "total_button_clicks": len(button_clicks),
             "speaker_registrations": speaker_regs,
             "participant_registrations": participant_regs,
             "total_registrations": total_registrations,
             "conversion_rate": round(conversion_rate, 2),
+            "bounce_rate": round((bounced_sessions / len(sessions) * 100) if sessions else 0, 2),  # Added bounce rate
             "avg_time_on_site": round(avg_time, 2),
             "top_referrers": top_referrers,
             "button_clicks_breakdown": dict(button_clicks_counter),
