@@ -327,7 +327,7 @@ async def get_analytics_summary(
         # 4. Device types (Desktop/Mobile/Tablet)
         device_types = defaultdict(int)
         for event in events:
-            user_agent = event.get("user_agent", "").lower()
+            user_agent = (event.get("user_agent") or "").lower()
             if "mobile" in user_agent or "android" in user_agent or "iphone" in user_agent:
                 device_types["Mobile"] += 1
             elif "tablet" in user_agent or "ipad" in user_agent:
