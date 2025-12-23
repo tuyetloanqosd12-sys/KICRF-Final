@@ -403,6 +403,54 @@ async def get_analytics_summary(
             )[:10]
         ]
         
+        # 7. Traffic Sources by Category (Search, Social, Direct, Referral)
+        traffic_categories = defaultdict(int)
+        traffic_sources_detailed = defaultdict(int)
+        
+        # Track unique sessions per traffic source
+        unique_sessions_by_category = defaultdict(set)
+        unique_sessions_by_source = defaultdict(set)
+        
+        for event in events:
+            session_id = event.get("session_id")
+            if not session_id:
+                continue
+            
+            metadata = event.get("metadata", {})
+            category = metadata.get("traffic_category", "unknown")
+            source = metadata.get("traffic_source", "Unknown")
+            
+            # Count unique sessions per category
+            unique_sessions_by_category[category].add(session_id)
+            unique_sessions_by_source[source].add(session_id)
+        
+        # Convert to lists with counts
+        traffic_by_category = [
+            {
+                "category": category.title(),
+                "sessions": len(sessions_set),
+                "percentage": round((len(sessions_set) / len(sessions) * 100) if sessions else 0, 2)
+            }
+            for category, sessions_set in sorted(
+                unique_sessions_by_category.items(),
+                key=lambda x: len(x[1]),
+                reverse=True
+            )
+        ]
+        
+        traffic_by_source = [
+            {
+                "source": source,
+                "sessions": len(sessions_set),
+                "percentage": round((len(sessions_set) / len(sessions) * 100) if sessions else 0, 2)
+            }
+            for source, sessions_set in sorted(
+                unique_sessions_by_source.items(),
+                key=lambda x: len(x[1]),
+                reverse=True
+            )[:15]  # Top 15 sources
+        ]
+        
         return {
             "period_days": days,
             "date_range": {
