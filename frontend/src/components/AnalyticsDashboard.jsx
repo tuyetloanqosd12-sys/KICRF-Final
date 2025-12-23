@@ -514,6 +514,127 @@ const AnalyticsDashboard = ({ backendUrl, token }) => {
         </div>
       )}
 
+      {/* Traffic Sources by Category */}
+      {analytics.traffic_by_category && analytics.traffic_by_category.length > 0 && (
+        <div style={{
+          background: 'rgba(0, 0, 0, 0.4)',
+          border: '2px solid rgba(255, 215, 0, 0.2)',
+          borderRadius: '8px',
+          padding: '24px',
+          marginBottom: '30px'
+        }}>
+          <h3 style={{ fontSize: '20px', fontWeight: '700', color: '#FFD700', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            🔍 Категорії джерел трафіку
+          </h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '30px' }}>
+            {analytics.traffic_by_category.map((cat, index) => {
+              const colors = {
+                'Direct': '#00ffff',
+                'Search': '#00ff00',
+                'Social': '#ff00ff',
+                'Referral': '#ffa500',
+                'Unknown': '#999'
+              };
+              const color = colors[cat.category] || '#00ffff';
+              const icons = {
+                'Direct': '🔗',
+                'Search': '🔍',
+                'Social': '💬',
+                'Referral': '🌐',
+                'Unknown': '❓'
+              };
+              const icon = icons[cat.category] || '🌐';
+              
+              return (
+                <div key={index} style={{
+                  background: `rgba(0, 0, 0, 0.3)`,
+                  border: `2px solid ${color}33`,
+                  borderRadius: '8px',
+                  padding: '16px',
+                  transition: 'all 0.3s ease',
+                  cursor: 'pointer'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = color;
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = `${color}33`;
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}>
+                  <div style={{ fontSize: '24px', marginBottom: '8px' }}>{icon}</div>
+                  <div style={{ color: '#fff', fontSize: '14px', marginBottom: '8px', fontWeight: '600' }}>
+                    {cat.category}
+                  </div>
+                  <div style={{ color: color, fontSize: '24px', fontWeight: '700', marginBottom: '4px' }}>
+                    {cat.sessions}
+                  </div>
+                  <div style={{ color: '#666', fontSize: '12px' }}>
+                    {cat.percentage}% трафіку
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          
+          {/* Detailed Traffic Sources */}
+          {analytics.traffic_by_source && analytics.traffic_by_source.length > 0 && (
+            <>
+              <h4 style={{ fontSize: '16px', fontWeight: '600', color: '#FFD700', marginBottom: '16px', marginTop: '20px' }}>
+                📊 Детальні джерела
+              </h4>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {analytics.traffic_by_source.slice(0, 10).map((source, index) => {
+                  const maxSessions = analytics.traffic_by_source[0]?.sessions || 1;
+                  const barWidth = (source.sessions / maxSessions) * 100;
+                  
+                  return (
+                    <div key={index} style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '10px 14px',
+                      background: 'rgba(255, 215, 0, 0.03)',
+                      borderRadius: '4px',
+                      border: '1px solid rgba(255, 215, 0, 0.1)'
+                    }}>
+                      <div style={{ flex: 1, marginRight: '16px' }}>
+                        <div style={{ color: '#fff', fontSize: '13px', marginBottom: '6px' }}>
+                          {source.source}
+                        </div>
+                        <div style={{
+                          width: '100%',
+                          height: '4px',
+                          background: 'rgba(255, 215, 0, 0.1)',
+                          borderRadius: '2px',
+                          overflow: 'hidden'
+                        }}>
+                          <div style={{
+                            width: `${barWidth}%`,
+                            height: '100%',
+                            background: 'linear-gradient(90deg, #FFD700, #FFA500)',
+                            borderRadius: '2px',
+                            transition: 'width 0.5s ease'
+                          }} />
+                        </div>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <span style={{ color: '#FFD700', fontSize: '14px', fontWeight: '600' }}>
+                          {source.sessions}
+                        </span>
+                        <span style={{ color: '#666', fontSize: '12px' }}>
+                          ({source.percentage}%)
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
       {/* Top Referrers */}
       {analytics.top_referrers.length > 0 && (
         <div style={{
