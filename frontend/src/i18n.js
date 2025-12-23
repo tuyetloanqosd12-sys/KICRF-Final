@@ -11,19 +11,19 @@ const resources = {
 };
 
 i18n
-  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
     fallbackLng: 'uk',
-    lng: localStorage.getItem('language') || 'uk',
+    lng: localStorage.getItem('language') || 'uk', // Default to Ukrainian
     
     interpolation: {
       escapeValue: false
     },
 
+    // Disable automatic language detection to always start with Ukrainian
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['localStorage'], // Only use localStorage, ignore browser language
       caches: ['localStorage']
     }
   });
