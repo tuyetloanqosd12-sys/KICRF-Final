@@ -73,13 +73,10 @@ const AdminPanel = () => {
         toast.success('Авторизація успішна!');
         loadData(tokenToVerify);
       } else {
-        console.error('❌ Auth failed:', response.status, response.statusText);
-        localStorage.removeItem('admin_token');
-        setIsAuthenticated(false);
         toast.error('Невірний токен');
       }
     } catch (error) {
-      console.error('❌ Auth error:', error);
+      console.error('Auth error:', error);
       localStorage.removeItem('admin_token');
       setIsAuthenticated(false);
       toast.error('Помилка підключення до сервера');
