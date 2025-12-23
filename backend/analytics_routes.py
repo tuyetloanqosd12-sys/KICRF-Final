@@ -84,7 +84,7 @@ def categorize_traffic_source(referrer: str):
             "category": "referral",
             "platform": hostname
         }
-    except:
+    except Exception:
         return {
             "source": "Unknown",
             "category": "unknown",
