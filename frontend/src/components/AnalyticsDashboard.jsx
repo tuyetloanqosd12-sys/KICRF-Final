@@ -70,37 +70,6 @@ const AnalyticsDashboard = ({ backendUrl, token }) => {
     return <div style={{ color: '#ff0000', padding: '20px' }}>Помилка завантаження статистики</div>;
   }
 
-  const MetricCard = ({ icon: Icon, title, value, subtitle, color = '#00ffff' }) => (
-    <div style={{
-      background: 'rgba(0, 0, 0, 0.4)',
-      border: `2px solid ${color}33`,
-      borderRadius: '8px',
-      padding: '20px',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '12px',
-      transition: 'all 0.3s ease',
-      cursor: 'pointer'
-    }}
-    onMouseEnter={(e) => {
-      e.currentTarget.style.borderColor = color;
-      e.currentTarget.style.transform = 'translateY(-4px)';
-      e.currentTarget.style.boxShadow = `0 8px 24px ${color}33`;
-    }}
-    onMouseLeave={(e) => {
-      e.currentTarget.style.borderColor = `${color}33`;
-      e.currentTarget.style.transform = 'translateY(0)';
-      e.currentTarget.style.boxShadow = 'none';
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ color: '#999', fontSize: '14px', fontWeight: '600' }}>{title}</span>
-        <Icon size={24} color={color} />
-      </div>
-      <div style={{ color: '#fff', fontSize: '32px', fontWeight: '700' }}>{value}</div>
-      {subtitle && <div style={{ color: '#666', fontSize: '12px' }}>{subtitle}</div>}
-    </div>
-  );
-
   return (
     <div style={{ padding: '20px', color: '#fff' }}>
       {/* Header */}
