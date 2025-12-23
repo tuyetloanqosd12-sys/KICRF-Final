@@ -8,6 +8,89 @@ import httpx
 
 router = APIRouter()
 
+# Helper function to categorize traffic source
+def categorize_traffic_source(referrer: str):
+    """Categorize traffic source from referrer URL"""
+    if not referrer or referrer == '':
+        return {
+            "source": "Direct",
+            "category": "direct",
+            "platform": None
+        }
+    
+    url = referrer.lower()
+    
+    # Search Engines
+    search_engines = {
+        'google': {'name': 'Google', 'category': 'search'},
+        'bing': {'name': 'Bing', 'category': 'search'},
+        'yahoo': {'name': 'Yahoo', 'category': 'search'},
+        'duckduckgo': {'name': 'DuckDuckGo', 'category': 'search'},
+        'yandex': {'name': 'Yandex', 'category': 'search'},
+        'baidu': {'name': 'Baidu', 'category': 'search'},
+        'ask.com': {'name': 'Ask', 'category': 'search'},
+        'aol': {'name': 'AOL', 'category': 'search'},
+        'ecosia': {'name': 'Ecosia', 'category': 'search'}
+    }
+    
+    # Social Media Platforms
+    social_media = {
+        'facebook.com': {'name': 'Facebook', 'category': 'social'},
+        'fb.com': {'name': 'Facebook', 'category': 'social'},
+        'twitter.com': {'name': 'Twitter/X', 'category': 'social'},
+        'x.com': {'name': 'Twitter/X', 'category': 'social'},
+        't.co': {'name': 'Twitter/X', 'category': 'social'},
+        'instagram.com': {'name': 'Instagram', 'category': 'social'},
+        'linkedin.com': {'name': 'LinkedIn', 'category': 'social'},
+        'lnkd.in': {'name': 'LinkedIn', 'category': 'social'},
+        'tiktok.com': {'name': 'TikTok', 'category': 'social'},
+        'youtube.com': {'name': 'YouTube', 'category': 'social'},
+        'youtu.be': {'name': 'YouTube', 'category': 'social'},
+        'reddit.com': {'name': 'Reddit', 'category': 'social'},
+        'pinterest.com': {'name': 'Pinterest', 'category': 'social'},
+        'snapchat.com': {'name': 'Snapchat', 'category': 'social'},
+        'telegram': {'name': 'Telegram', 'category': 'social'},
+        't.me': {'name': 'Telegram', 'category': 'social'},
+        'whatsapp': {'name': 'WhatsApp', 'category': 'social'},
+        'discord': {'name': 'Discord', 'category': 'social'},
+        'vk.com': {'name': 'VK', 'category': 'social'},
+        'wechat': {'name': 'WeChat', 'category': 'social'}
+    }
+    
+    # Check search engines
+    for key, value in search_engines.items():
+        if key in url:
+            return {
+                "source": value['name'],
+                "category": value['category'],
+                "platform": key
+            }
+    
+    # Check social media
+    for key, value in social_media.items():
+        if key in url:
+            return {
+                "source": value['name'],
+                "category": value['category'],
+                "platform": key
+            }
+    
+    # Other external sites
+    try:
+        from urllib.parse import urlparse
+        hostname = urlparse(referrer).hostname
+        return {
+            "source": hostname,
+            "category": "referral",
+            "platform": hostname
+        }
+    except:
+        return {
+            "source": "Unknown",
+            "category": "unknown",
+            "platform": None
+        }
+
 # Helper function to get geolocation from IP
 async def get_geolocation(ip: str):
     """Get country and city from IP address using ip-api.com"""
