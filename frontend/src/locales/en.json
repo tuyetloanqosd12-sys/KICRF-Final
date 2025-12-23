@@ -173,8 +173,12 @@
       "speaker": "Speaker",
       "panelParticipants": "Panel Participants:",
       "types": {
+        "registration": "REGISTRATION",
+        "opening": "OPENING",
         "speech": "SPEECH",
+        "presentation": "PRESENTATION",
         "session": "SESSION",
+        "qa": "Q&A SESSION",
         "keynote": "KEYNOTE",
         "panel": "PANEL",
         "workshop": "WORKSHOP",
