@@ -57,23 +57,12 @@ const AdminPanel = () => {
     }
   }, [token]);
 
-  // Debug logging
-  useEffect(() => {
-    console.log('🔧 BACKEND_URL:', BACKEND_URL);
-    console.log('🌐 Current location:', window.location.href);
-  }, []);
-
   const verifyToken = React.useCallback(async (tokenToVerify) => {
     setIsLoading(true);
     try {
-      console.log('🔐 Verifying token:', tokenToVerify?.substring(0, 20) + '...');
-      console.log('📡 Request URL:', `${BACKEND_URL}/api/admin/speakers`);
-      
       const response = await fetch(`${BACKEND_URL}/api/admin/speakers`, {
         headers: { 'Authorization': `Bearer ${tokenToVerify}` }
       });
-      
-      console.log('📥 Response status:', response.status);
       
       if (response.ok) {
         setToken(tokenToVerify);
