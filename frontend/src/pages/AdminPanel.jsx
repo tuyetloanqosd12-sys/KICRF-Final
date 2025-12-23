@@ -1009,8 +1009,12 @@ const AdminPanel = () => {
                   <div>
                     <label style={{ display: 'block', marginBottom: '8px', color: '#00ffff', fontWeight: '600' }}>Тип події</label>
                     <select value={formData.type || 'session'} onChange={(e) => setFormData({ ...formData, type: e.target.value })} style={{ padding: '10px', background: '#222', border: '1px solid #444', color: '#fff', borderRadius: '4px', width: '100%' }}>
+                      <option value="registration">📝 Реєстрація (Registration)</option>
+                      <option value="opening">🎬 Вступ (Opening)</option>
                       <option value="speech">🎤 Виступ (Speech)</option>
+                      <option value="presentation">📊 Презентація (Presentation)</option>
                       <option value="session">📋 Сесія (Session)</option>
+                      <option value="qa">❓ Сесія питань та відповідей (Q&A)</option>
                       <option value="keynote">⭐ Доповідь (Keynote)</option>
                       <option value="panel">👥 Панель (Panel)</option>
                       <option value="workshop">🛠️ Воркшоп (Workshop)</option>
