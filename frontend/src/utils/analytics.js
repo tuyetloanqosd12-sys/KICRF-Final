@@ -121,12 +121,15 @@ const getGeoData = async () => {
 export const trackEvent = async (eventType, eventName, metadata = {}) => {
   try {
     const geo = await getGeoData();
+    const referrer = document.referrer || '';
+    const trafficSource = categorizeTrafficSource(referrer);
+    
     const event = {
       event_type: eventType,
       event_name: eventName,
       page_url: window.location.href,
       user_agent: navigator.userAgent,
-      referrer: document.referrer || '',
+      referrer: referrer,
       session_id: getSessionId(),
       metadata: {
         ...metadata,
@@ -134,7 +137,11 @@ export const trackEvent = async (eventType, eventName, metadata = {}) => {
         country: geo.country,
         city: geo.city,
         screen_width: window.screen.width,
-        screen_height: window.screen.height
+        screen_height: window.screen.height,
+        // Traffic source categorization
+        traffic_source: trafficSource.source,
+        traffic_category: trafficSource.category,
+        traffic_platform: trafficSource.platform
       }
     };
 
